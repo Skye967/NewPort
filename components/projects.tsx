@@ -73,18 +73,20 @@ export function Projects() {
                     <a href={liveUrl} target="_blank" className={link}>
                       <IconExternalLink aria-hidden="true" size={16} />
                       {site.projects.liveLabel}{" "}
-                      <span className="sr-only">{site.newTabHint}</span>
+                      <span className="sr-only">
+                        {name} {site.newTabHint}
+                      </span>
                     </a>
                   </li>
-                  {repoUrl && (
-                    <li>
-                      <a href={repoUrl} target="_blank" className={link}>
-                        <IconBrandGithub aria-hidden="true" size={16} />
-                        {site.projects.repoLabel}{" "}
-                        <span className="sr-only">{site.newTabHint}</span>
-                      </a>
-                    </li>
-                  )}
+                  <li>
+                    <a href={repoUrl} target="_blank" className={link}>
+                      <IconBrandGithub aria-hidden="true" size={16} />
+                      {site.projects.repoLabel}{" "}
+                      <span className="sr-only">
+                        {name} {site.newTabHint}
+                      </span>
+                    </a>
+                  </li>
                 </ul>
               </div>
               {/* sizes follows from the section's max-w-5xl and px-page, whose
