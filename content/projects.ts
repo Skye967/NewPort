@@ -2,9 +2,9 @@ import type { StaticImageData } from "next/image";
 import holsterChatResults from "@/public/projects/holster-chat-results.webp";
 import holsterConnections from "@/public/projects/holster-connections.webp";
 import holsterWatchlist from "@/public/projects/holster-watchlist.webp";
-import robosousCount from "@/public/projects/robosous-count.webp";
+import robosousOrderCount from "@/public/projects/robosous-order-count.webp";
+import robosousOrderList from "@/public/projects/robosous-order-list.webp";
 import robosousPrepList from "@/public/projects/robosous-prep-list.webp";
-import robosousRecipes from "@/public/projects/robosous-recipes.webp";
 import robosousToday from "@/public/projects/robosous-today.webp";
 
 export type Screenshot = { src: StaticImageData; alt: string };
@@ -15,7 +15,7 @@ export type Project = {
   nextStep: string;
   stack: { group: string; items: string[] }[];
   liveUrl: string;
-  repoUrl?: string;
+  repoUrl: string;
   screenshots: Screenshot[];
   // Portrait phone captures: Projects lays them out two across in the
   // screenshot column instead of one per cell.
@@ -62,14 +62,15 @@ export const projects: Project[] = [
   {
     name: "RoboSous",
     description:
-      "RoboSous is an MVP that answers the question every chef asks before morning prep: how many guests are coming tonight, and what needs to be ready for them? It forecasts covers from tonight's reservations, the usual walk-ins and the weather, then works out how many of each dish will sell from that dish's share of covers in the restaurant's past POS sales. It subtracts what's already on the shelf, counted on a phone in the kitchen's own containers, and turns the rest into a prep list in half batches, longest job first, that the chef can override line by line and print. Each forecast is then checked against the night's real covers.",
+      "RoboSous is two tools for restaurant kitchens. Prep answers the question every chef asks in the morning: how many guests are coming tonight, and what needs to be ready for them? It forecasts covers from reservations, the usual walk-ins and the weather, works out how many of each dish will sell from past POS sales, subtracts what's on the shelf, and builds a prep list, longest job first. Order replaces the clipboard at the end of the night: photograph the handwritten count sheet, and Claude reads it into a list the chef checks. From that and the kitchen's pars it builds the order, grouped by vendor, and keeps every day's count and order as history.",
     nextStep:
-      "an ordering tool: snap a photo of the nightly inventory sheet, and it builds the order from your pars, split by vendor.",
+      "bring photo counts to Prep: snap a picture of the on-hand count sheet, and it fills in what's on the shelf, the way Order already does.",
     stack: [
       {
         group: "Frontend",
         items: ["TypeScript", "Next.js", "React", "Tailwind CSS", "shadcn/ui"],
       },
+      { group: "AI", items: ["Claude API"] },
       {
         group: "Data",
         items: [
@@ -86,6 +87,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: "https://robo-sous.vercel.app",
+    repoUrl: "https://github.com/Skye967/RoboSous",
     phoneScreenshots: true,
     screenshots: [
       {
@@ -93,16 +95,16 @@ export const projects: Project[] = [
         alt: "RoboSous's Today screen: tonight's anticipated covers, 92 reserved plus 58 walk-ins for 150, 49° and cloudy for the dinner hours, and the morning checklist of reservations, count and prep list all done",
       },
       {
-        src: robosousCount,
-        alt: "RoboSous's On-hand count: braised short rib counted in portions, caramelized onions in 4 qt Cambros and polenta in third pans, each with plus and minus buttons and quarter, half and three-quarter partials",
-      },
-      {
         src: robosousPrepList,
         alt: "RoboSous's Prep list for 150 covers: braised short rib at one and a half batches, caramelized onions at one batch and chicken jus at a half batch, longest job first, each with an Edit button, above a Print prep sheet button",
       },
       {
-        src: robosousRecipes,
-        alt: "RoboSous's recipe editor for braised short rib: prepped by forecast rather than par, and the hotel pan sizes it's stored and counted in",
+        src: robosousOrderCount,
+        alt: "RoboSous's Review inventory screen: 83 items counted from the photographed sheet, the Walk-in section listing heavy cream at 2 cases, butter at 2 cases and parmesan at 1 lb, above a Submit inventory button",
+      },
+      {
+        src: robosousOrderList,
+        alt: "RoboSous's Order list: 64 items from 4 vendors, starting with Broadline Foods, each item with its par, its count, plus and minus buttons around the amount to order, and a Change vendor link",
       },
     ],
   },
